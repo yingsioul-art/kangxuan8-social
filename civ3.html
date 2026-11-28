@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公民 L3 政府與權力分立</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="icon-192.png">
+<style>
+/* 設計基準同英文站（南一八上 v5）：8px 網格｜灰階分層｜Indigo 唯一強調色 */
+:root{
+  --accent:#4f46e5; --accent-ink:#4338ca; --accent-soft:#eef2ff; --accent-line:rgba(79,70,229,.18);
+  --bg:#f7f7f8; --surface:#ffffff; --surface-2:#f4f4f5; --line:#e4e4e7;
+  --ink:#18181b; --ink-2:#52525b; --ink-3:#a1a1aa;
+  --ok:#15803d; --ok-soft:#f0fdf4; --ng:#b91c1c; --ng-soft:#fef2f2; --warn:#a16207; --warn-soft:#fefce8;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --sh-1:0 1px 2px rgba(24,24,27,.04),0 1px 3px rgba(24,24,27,.06);
+  --sh-2:0 8px 24px rgba(24,24,27,.08),0 2px 6px rgba(24,24,27,.04);
+  --ease:cubic-bezier(.2,.8,.2,1); --pad:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --accent:#818cf8; --accent-ink:#a5b4fc; --accent-soft:rgba(129,140,248,.14); --accent-line:rgba(129,140,248,.28);
+    --bg:#0c0c0e; --surface:#18181b; --surface-2:#232328; --line:#2e2e34;
+    --ink:#f4f4f5; --ink-2:#a1a1aa; --ink-3:#71717a;
+    --ok:#4ade80; --ok-soft:rgba(74,222,128,.10); --ng:#f87171; --ng-soft:rgba(248,113,113,.10); --warn:#facc15; --warn-soft:rgba(250,204,21,.10);
+    --sh-1:0 1px 2px rgba(0,0,0,.4); --sh-2:0 8px 24px rgba(0,0,0,.5); }
+}
+@media (min-width:600px){ :root{ --pad:24px; } }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:720px;margin:0 auto;padding:0 16px 96px}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;margin:0 -16px 8px;padding:16px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+header.top h1{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0;flex:1;line-height:1.3}
+header.top .back{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:var(--sh-1)}
+header.top .back:active{transform:scale(.92)}
+header.top .home{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--surface);color:var(--accent-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:var(--sh-1);white-space:nowrap}
+header.top .home:active{transform:scale(.95)}
+h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin:32px 0 16px}
+h3{font-size:16px;font-weight:600;margin:24px 0 8px}
+p{margin:8px 0 16px}
+.sub{color:var(--ink-2);font-size:14px}
+.muted{color:var(--ink-3);font-size:14px}
+b{font-weight:600}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:var(--pad);margin:16px 0;box-shadow:var(--sh-1)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:0;border-radius:var(--r-lg);padding:16px;background:var(--surface);color:var(--ink);box-shadow:var(--sh-1);cursor:pointer;font:inherit;min-height:112px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:24px}
+.tile b{font-size:15px;line-height:1.3}
+.tile small{color:var(--ink-3);font-size:12px;line-height:1.4}
+.tile.done{border:2px solid var(--ok)}
+.btn{display:inline-block;width:100%;margin:8px 0 0;padding:14px 16px;border:0;border-radius:var(--r-md);background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1px solid var(--accent-line)}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px;margin:4px 8px 4px 0}
+.row{display:flex;gap:8px;align-items:center}
+.prog{height:4px;background:var(--line);border-radius:2px;margin:8px 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent)}
+.steps{display:flex;gap:6px;margin:8px 0 16px;flex-wrap:wrap}
+.steps span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+.steps span.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.steps span.ok{background:var(--ok-soft);color:var(--ok)}
+/* 重點卡 */
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.flash .t{font-size:22px;font-weight:700;margin:0 0 12px;color:var(--accent-ink)}
+.flash .zh{font-size:17px;margin:0 0 16px}
+.flash .why{font-size:14px;color:var(--ink-2);background:var(--warn-soft);border-radius:var(--r-sm);padding:10px 12px}
+.flash .tl{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.flash .tl span{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+.flash .tl span.on{background:var(--accent);color:#fff;font-weight:600}
+.flash .meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2);margin:0 0 12px;line-height:1.5}
+.flash .ctx{font-size:15px;line-height:1.65;background:var(--surface-2);border-radius:var(--r-sm);padding:10px 12px;margin:0 0 10px}
+.flash .ctx b,.flash .ask b{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:4px;font-weight:600}
+.flash .ask{margin:0 0 10px;border:1px solid var(--accent-line);border-radius:var(--r-sm);padding:10px 12px;font-size:15px}
+.flash .ask summary{cursor:pointer;font-weight:600;color:var(--accent-ink);list-style:none}
+.flash .ask summary::-webkit-details-marker{display:none}
+.flash .ask summary::after{content:"　點開看提示";font-size:12px;font-weight:400;color:var(--ink-3)}
+.flash .ask[open] summary::after{content:""}
+.flash .ask .hint{margin-top:8px;color:var(--ink-2);line-height:1.6}
+.bigq{background:var(--accent-soft);border-radius:var(--r-md);padding:12px 14px;margin:0 0 16px;font-size:15px;color:var(--accent-ink);line-height:1.6}
+.bigq b{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:4px}
+.flash .why::before{content:"考什麼：";font-weight:600;color:var(--warn)}
+/* 選項與排序／配對 */
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;line-height:1.5}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ng{border-color:var(--ng);background:var(--ng-soft)}
+.opt:disabled{cursor:default;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border:1px dashed var(--line);border-radius:var(--r-md);margin:8px 0}
+.chip{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chip.ng{border-color:var(--ng);background:var(--ng-soft)}
+.chip .n{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;text-align:center;line-height:20px;margin-right:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cols .chip{display:block;width:100%;text-align:left;border-radius:var(--r-md)}
+.pairs .chip{display:block;width:100%;text-align:left;border-radius:var(--r-md);margin:6px 0}
+.verdict{font-size:22px;font-weight:700;margin:16px 0 8px}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.ex{background:var(--surface-2);border-radius:var(--r-sm);padding:12px;font-size:15px;margin:8px 0}
+.ex .src{display:block;font-size:12px;color:var(--ink-3);margin-top:6px}
+.cardref{border-left:3px solid var(--accent);padding:8px 12px;margin:8px 0;background:var(--accent-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15px}
+.cardref b{display:block;color:var(--accent-ink)}
+.big{font-size:40px;font-weight:700;text-align:center;margin:8px 0}
+.list{padding-left:20px;margin:8px 0}
+.list li{margin:6px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D = {"app": "n8v5", "eras": [], "labels": {"when": "👥", "where": "📖", "ctx": "白話說明", "big": "這三天要一直想的大問題", "pool": "測驗卷加練", "pooldesc": "老師發的第 3 課測驗卷 29 題，隨機 10 題", "poolnote": "第 3 課測驗卷的題目共 {n} 題，隨機抽 10 題。有圖表的題目已改成文字敘述；答案照測驗卷批改結果。", "poolre": "^k"}, "days": [{"id": 1, "title": "第 1 天｜人治與法治", "page": "課本 p.158、講義 p.11", "intro": "同樣是政府限制人民出門，阿富汗是統治者一句話，我國要經過法律程序。今天把「統治者和法律的關係」四個面向弄清楚。", "big": "一個國家「有法律」，就等於是法治國家嗎？差別到底在哪裡？", "cards": [{"t": "人治", "zh": "統治者依照自己的意思制定或修改法律，目的是鞏固自己的權力。法律是統治者用來限制人民的工具，統治者自己不用遵守，執行標準跟著統治者改變。", "why": "考「統治者的意思就是法律」→ 人治；考阿富汗塔利班直接下令、秦始皇直接派官 → 法律淪為統治者的工具。", "when": "統治者一個人說了算（例：君主專制、阿富汗塔利班政府）", "where": "課本 p.158 圖 3-3-1 人治社會示意圖", "ctx": "像班長自己訂班規、自己不用守，今天心情好遲到沒事、明天心情差遲到罰掃廁所。規則跟著班長的心情變，同學永遠猜不到會不會被罰，權利就受到侵害。", "ask": "人治的國家也可能有很多法律條文，為什麼還是人治？", "hint": "看「法律是誰定的、為了誰、統治者要不要守」。條文再多，只要統治者可以隨意改、自己不守，就是人治。"}, {"t": "法治", "zh": "由人民選出的代表依程序制定或修改法律，目的在保障人民權利。法律同時約束統治者與人民，是共同遵守的最高規範，不會朝令夕改，人民可以預期法律的效果。", "why": "考「政府官員必須依法行政」「法律是人民意思的表現」→ 法治；考「法治的法律目的在鞏固政府權力」→ 錯。", "when": "人民選出的代表（立法委員）制定；統治者和人民都要遵守", "where": "課本 p.158 圖 3-3-2 法治社會示意圖", "ctx": "像全班一起開班會投票訂班規，班長也要守。規則寫清楚、不會說改就改，大家事先就知道遲到會怎樣。所以法治的重點不是「有法律」，而是「法律管得住掌權的人」。", "ask": "課本問：如果民選的立法者取消統治者連任次數的限制，為什麼不算法治？", "hint": "法治的法律目的在限制政府權力、保障人民權利。取消連任限制是讓統治者的權力變大、不受限制，方向剛好相反，就算程序上是民選代表通過，也違背法治的精神。"}, {"t": "人治 vs 法治：四個面向", "zh": "① 法律的制定者：統治者／人民選出的代表依程序制定　② 法律存在目的：鞏固統治者權力／限制政府權力、保障人民權利　③ 法律執行標準：會隨統治者而改變／標準明確　④ 法律對統治者的影響：統治者不需遵守／約束統治者與人民", "why": "段考最愛出四個面向的表格，故意把其中一格對調（例：法治的執行標準寫成「標準不明確」）要你挑錯。", "when": "比較的是「統治者」和「法律」的關係", "where": "課本 p.158 觀念釐清表、p.163 學習圖解 3-1", "ctx": "記法：人治的四格都繞著「統治者」轉（統治者定、為統治者、看統治者心情、統治者不用守）；法治的四格都繞著「人民」和「明確」轉。", "ask": "表格題要你找「錯的一格」，最快的方法是什麼？", "hint": "一格一格問：這格寫的是在保護統治者，還是在保護人民？人治欄出現「保護人民」、法治欄出現「不明確」「保障統治者」，就是錯的那格。"}, {"t": "法律有強制力、依法而治", "zh": "法治社會的法律是具有「強制力」的社會規範，政府和人民都要遵守，統治者不得凌駕於法律之上；法治強調「依法而治」。", "why": "講義填空必考：法律具有（強制力）的社會規範、強調（依法而治）。", "when": "政府與人民都要遵守", "where": "講義 p.11 一（二）2", "ctx": "道德和風俗違反了頂多被罵，法律違反了會被處罰，這就是強制力。可是強制力這麼強，如果交給統治者亂用就很可怕，所以法治要求連統治者也要依法、不得凌駕法律。", "ask": "法律有強制力，為什麼還說法治是在「保障」人民？", "hint": "因為強制力也管得到政府：政府要處罰人、要收稅，都必須有法律依據（例：憲法明定人民有納稅義務，政府要依所得稅法收稅），不能隨便來。"}, {"t": "大憲章", "zh": "最早關於人權的法典是英國的《大憲章》，簽署的目的是把法律放在國王之上：法律不再只是國王的意願，國王和人民都要受法律約束。", "why": "講義補充：考「最早關於人權的法典」→ 大憲章；它的意義＝國王也要守法（從人治走向法治）。", "when": "英國國王被迫簽署", "where": "講義 p.11 一（二）2 ex.", "ctx": "原本國王想收稅就收、想抓人就抓（人治）。貴族受不了，逼國王簽下大憲章，寫明國王也不能任意收稅抓人。這是「法律高於國王」的開始。", "ask": "大憲章和我們班「班長也要守班規」有什麼相同的地方？", "hint": "兩個都是讓「最有權力的人」也受規則約束，這就是法治最核心的一句話。"}], "order": null, "match": {"title": "人治還是法治？四個面向配對", "hint": "左邊一個、右邊一個，點兩下就配成一組。", "pairs": [["人治：法律的制定者", "統治者"], ["法治：法律的制定者", "人民選出的代表依程序制定"], ["人治：法律存在目的", "鞏固統治者權力"], ["法治：法律存在目的", "限制政府權力，保障人民權利"], ["人治：法律執行標準", "會隨統治者而改變"], ["法治：法律執行標準", "標準明確"], ["人治：法律對統治者", "統治者不需遵守"], ["法治：法律對統治者", "約束統治者與人民"]]}, "main": ["h_1", "h_2", "h_3", "k4_3", "k4_5", "k4_21", "k4_24", "k4_25", "k4_28"], "pool": []}, {"id": 2, "title": "第 2 天｜權力與權利", "page": "課本 p.159、講義 p.11", "intro": "「權力」和「權利」念起來一樣，意思差很多。今天練到看到一個情境，就能馬上說出是誰在用哪一種。", "big": "政府的權力是從哪裡來的？政府用錯了，人民可以怎麼拿回來？", "cards": [{"t": "權力（公權力）", "zh": "權力（power）是強制與支配的力量，握有權力的一方行使後，會使他人受到影響。政府依法律治理社會的職能，稱為「公權力」或「治權」（行政權、立法權、司法權、考試權、監察權）。", "why": "考警察開罰單、衛生局稽查開限期改善單、海巡查緝走私 → 公權力的行使。", "when": "政府（警察、衛生局、法院等）對人民", "where": "課本 p.159 圖 3-3-3、講義 p.11 二（一）1", "ctx": "像學校的教官可以記你警告，你不想也得接受，這就是「支配的力量」。判斷口訣：有一方「可以命令或處罰另一方」，就是權力。", "ask": "警察對酒駕的人開罰單，誰握有權力？誰受到影響？", "hint": "警察代表政府握有公權力，駕駛人受到影響（被罰）。題目問「警察的作為稱為什麼」→ 公權力的行使。"}, {"t": "權利", "zh": "權利（right）是法律保護人民享有的利益：保障人民不受任意侵害，並能請求特定利益。例如人民有自由、平等、受益、參政權。", "why": "考「法律保護人民所享有的利益」→ 權利；考「人民有拒絕警察未依法定程序搜索」→ 權利的表現。", "when": "人民享有，法律保護", "where": "課本 p.159 圖 3-3-4、講義 p.11 二（一）2", "ctx": "像你的置物櫃，別人不能隨便打開（不受侵害）；你忘了帶課本，可以向學校借（請求利益）。判斷口訣：「人民可以拒絕或可以要求」，就是權利。", "ask": "王大明對警察說：「你有搜索票嗎？沒有請你出去。」這是權力還是權利？", "hint": "王大明是人民，他在「拒絕」不合法定程序的搜索，是在主張自己的權利（住所不受非法侵入），不是公權力。"}, {"t": "消極權利 vs 積極權利", "zh": "① 消極權利：免於個人利益受到損害，例如人民有拒絕警察未依法定程序搜索的權利。② 積極權利：依法向國家請求主張各種利益，例如颱風後農民依損失狀況向國家請求災害補助、失業勞工申請失業給付。", "why": "考「失業勞工向政府申請失業給付」→ 是「請求利益」，不是「保障人民不受侵害」，小考就在這裡挖坑。", "when": "人民對國家", "where": "講義 p.11 二（一）2（2）", "ctx": "消極＝「請你不要來」（不要侵害我）；積極＝「請你給我」（向國家要求）。關門不讓警察亂搜是消極；颱風後去申請補助是積極。", "ask": "「依《就業保險法》，失業勞工可向政府申請失業給付」是消極權利還是積極權利？", "hint": "勞工主動「向政府要」錢，是積極權利（請求特定利益）。如果選項說它是「保障人民不受侵害的權利」，就說錯了。"}, {"t": "賦予權力、保障權利", "zh": "在民主國家，人民透過選舉的權利，賦予政府治理國家的權力，期望政府以公權力保障人民權利。例如有人在公開場合辱罵他人，政府可行使公權力維護受害者的權利。", "why": "考權力與權利的「關聯」：人民用權利選出政府 → 政府用權力保障人民。", "when": "人民 → 政府（賦予權力）；政府 → 人民（保障權利）", "where": "課本 p.159 圖 3-3-5、p.163 學習圖解 3-2", "ctx": "像全班投票選出風紀股長，把管秩序的權力交給他；他用這個權力制止欺負同學的人，保護大家的權利。權力是人民借給政府的，不是政府天生就有。", "ask": "為什麼說政府的權力是人民「給的」？", "hint": "因為政府是人民透過選舉選出來的。這也是為什麼權力用錯了，人民可以收回。"}, {"t": "行使權利、收回權力", "zh": "若政府濫用公權力而侵害人民權利，人民可用罷免等方式，收回賦予政府的權力。例如對不適任的民選公職人員，人民可行使罷免權利，使其去職並收回權力。", "why": "考「對不適任的民選民意代表或行政首長，使其去職」→ 罷免（不是創制、複決、判刑）。", "when": "人民對民選公職人員", "where": "課本 p.159 圖 3-3-6", "ctx": "風紀股長亂記同學名字、欺負人，全班可以連署投票讓他下台，換人做。這就是罷免：把借出去的權力收回來。", "ask": "罷免、創制、複決三個名詞，哪一個是「讓人去職」？", "hint": "罷免＝讓民選的人下台；創制＝人民提出法律；複決＝人民投票決定法律或修憲案要不要通過。"}], "order": null, "match": {"title": "權力、權利一組一組配", "hint": "左邊是描述或例子，右邊是名稱。", "pairs": [["強制與支配的力量", "權力"], ["法律保護人民享有的利益", "權利"], ["政府處罰違法的人", "公權力"], ["拒絕警察未依法定程序搜索", "消極權利"], ["颱風後向國家請求災害補助", "積極權利"], ["人民透過選舉", "賦予政府權力"], ["人民罷免不適任的民選公職人員", "收回權力"]]}, "main": ["k4_2", "k4_10", "k4_18", "k4_19", "k4_20", "k4_29", "r_1", "r_2", "r_3", "k4_7"], "pool": ["k4_30", "r_0"]}, {"id": 3, "title": "第 3 天｜分權制衡 ＋ 總複習", "page": "課本 p.160–161、p.163", "intro": "權力分給不同機關（權力分立），再讓它們互相管（相互制衡），就能做出一個「有限政府」。最後把三天錯的再練一次。", "big": "權力為什麼一定要分開？分成三份和分成五份，差在哪裡？", "cards": [{"t": "有限政府", "zh": "民主國家透過制定憲法，以「分權制衡」作為建構政府體制的原則，建立一個權力受到人民監督與約束的「有限政府」。憲法保障人民、規範有限政府；人民監督有限政府。", "why": "考憲法、人民、有限政府三角圖 → 憲法「保障」人民、「規範」有限政府；考「政府權力應受限制、受人民監督」→ 有限政府。", "when": "憲法 → 規範政府；人民 → 監督政府", "where": "課本 p.160 圖 3-3-7", "ctx": "像班級公約先寫好：股長能做什麼、不能做什麼（規範），同學可以檢舉股長（監督）。政府的權力有「上限」，就叫有限政府。", "ask": "一個國家有憲法，就一定會走向民主嗎？", "hint": "課本開頭的問題。還要把憲法裡的「分權制衡」真正做到：權力分給不同機關、彼此監督，加上人民監督，政府權力才真的受到限制。"}, {"t": "權力使人腐化", "zh": "英國學者艾克頓爵士（Lord Acton）：「權力使人腐化，絕對的權力使人絕對腐化。」所以要限制政府的權力。", "why": "考這句名言是誰說的 → 艾克頓爵士（不是孟德斯鳩、孫中山、洛克）。", "when": "艾克頓爵士（英國學者）", "where": "課本 p.160 3-3 開頭", "ctx": "一個人當班長、風紀、學藝、總務全包，又沒人管他，很容易就開始亂用權力。權力愈集中、愈沒人管，愈容易變壞。", "ask": "這句話和「分權制衡」有什麼關係？", "hint": "因為權力集中會腐化，所以要把權力分散（分權），再讓它們互相牽制（制衡），防止任何一方擁有絕對權力。"}, {"t": "三權分立（孟德斯鳩）", "zh": "法國學者孟德斯鳩主張把政府的權力分為行政、立法、司法三權：行政機關（內閣）有行政權，負責執行政策；立法機關（國會）有立法權，負責制定法律；司法機關（法院）有司法權，依法獨立審判、解決紛爭。", "why": "小考考過：「內閣」相當於行政權、「國會」相當於立法機關。最容易把內閣和國會對調。", "when": "孟德斯鳩（法國學者）", "where": "課本 p.160 圖 3-3-8", "ctx": "記法：內閣＝行政院這種「做事的團隊」，負責執行；國會＝立法院這種「開會的地方」，負責訂法律；法院＝負責判誰對誰錯。「會」→ 開會訂法律 → 立法。", "ask": "三權分立中，「內閣」是哪一權？「國會」是哪一權？", "hint": "內閣負責執行政策 → 行政權；國會負責制定法律 → 立法權。"}, {"t": "五權分立（孫中山）", "zh": "我國採用孫中山提出的「五權分立」：結合三權分立，但為避免「濫用私人」，將考試權從行政權獨立出來；為避免「國會專制」，將監察權從立法權獨立出來。", "why": "必考兩條箭頭：考試權 ← 行政權（避免濫用私人）；監察權 ← 立法權（避免國會專制）。三權和五權差在考試權、監察權。", "when": "孫中山；我國中央政府", "where": "課本 p.160 圖 3-3-9、p.163 學習圖解", "ctx": "如果做事的行政部門自己找人，可能只找親戚朋友（濫用私人），所以把「考試選人」拿出來另外管；如果立法院又訂法律又抓官員的錯，權力太大（國會專制），所以把「監督官員」拿出來另外管。", "ask": "考試權是從哪一權獨立出來的？監察權呢？各是為了避免什麼？", "hint": "考試權從行政權（避免濫用私人）；監察權從立法權（避免國會專制）。記成「考行、監立」。"}, {"t": "相互制衡", "zh": "民主國家採取「相互制衡」，使各權力發揮相互監督與牽制的效果。例如行政機關要推動政策，須有立法機關制定的法律為依據，或得到法律授權；若行政機關的行為違法或不當而損害人民權益，人民可依法向司法機關尋求協助。", "why": "考「行政權推動政策依據哪一權制定的法律」→ 立法權；考「行政機關違法損害人民權益，向哪一機關尋求協助」→ 司法機關；考「部長到立法院施政報告並接受質詢」→ 權力分立（相互制衡）。", "when": "行政、立法、司法彼此之間", "where": "課本 p.160、p.163 學習圖解 3-3", "ctx": "像學校：學務處要推新規定，要先經過校務會議通過（立法管行政）；如果處分不公平，學生可以申訴（司法管行政）。誰都不能自己說了算。", "ask": "「班班有冷氣」這種政策，是哪一個機關負責執行？", "hint": "執行政策是行政機關的事（行政院、教育部），不是立法機關或司法機關。"}, {"t": "考監廢不廢", "zh": "五權分立實際運作後，出現考試權選才和行政權用人需求有落差、監察權可能受政治力影響的狀況，因此有廢除考試院與監察院的聲音。如果廢除，考試權會回到行政權、監察權會回到立法權（變成三權）。", "why": "課本學習會考題：廢除兩院 → 監察權回到立法權、行政權擁有考試權；民調圖只能看出意見的「差異」，看不出「變動」。", "when": "考試院、監察院", "where": "課本 p.161 學習會考", "ctx": "原本是從哪裡分出來的，廢掉就回到哪裡：考試權回行政權、監察權回立法權。讀民調圖要注意：只有一次調查，只能比較不同意見的多少（差異），不能說意見有沒有改變（變動）。", "ask": "如果廢除考試院，課本說行政機關可能會出現什麼弊端？", "hint": "考試權回到行政權後，行政機關自己選人，可能「濫用私人」，這就是當初把考試權獨立出來的原因。"}], "order": null, "match": {"title": "三權、五權配對", "hint": "左邊一個、右邊一個，點兩下就配成一組。", "pairs": [["行政機關（內閣）", "行政權：執行政策"], ["立法機關（國會）", "立法權：制定法律"], ["司法機關（法院）", "司法權：獨立審判"], ["考試權", "從行政權獨立，避免濫用私人"], ["監察權", "從立法權獨立，避免國會專制"], ["孟德斯鳩", "三權分立"], ["孫中山", "五權分立"], ["艾克頓爵士", "權力使人腐化"]]}, "main": ["b_1", "b_2", "b_3", "k4_11", "k4_17", "k4_22", "k4_9", "k4_6", "k4_14", "k4_4"], "pool": ["k4_1", "k4_8", "k4_12", "k4_13", "k4_16", "k4_23", "k4_26", "k4_27"]}], "questions": [{"id": "h_1", "src": "講義 p.11 填空（改）", "q": "法治國家中，統治者的權力行使必須遵守法律，統治者執行法律時有明確標準。這種精神稱為什麼？", "o": ["依法而治", "君權神授", "以德服人", "統治者至上"], "a": 0, "ex": "講義：法治強調「依法而治」，統治者執行法律時有明確標準，不得凌駕於法律之上。", "card": "法律有強制力、依法而治"}, {"id": "h_2", "src": "講義 p.11 填空（改）", "q": "最早關於人權的法典，簽署的目的是將法律凌駕於國王之上，讓國王和人民都受到法律約束。這部法典是？", "o": ["美國獨立宣言", "大憲章", "中華民國憲法", "漢摩拉比法典"], "a": 1, "ex": "講義：最早關於人權的法典是《大憲章》，簽署目的是把法律放在國王之上，法律不再只是國王的意願。", "card": "大憲章"}, {"id": "h_3", "src": "講義 p.11 填空（改）", "q": "法治社會中，法律是一種無論政府或人民都應遵守的社會規範，而且具有下列哪一種特性，能有效限制政府或統治者的權力？", "o": ["隨時可改", "強制力", "只約束人民", "由統治者解釋"], "a": 1, "ex": "講義：法律是具有「強制力」的社會規範，政府和人民都要遵守，能有效限制統治者的權力，不會侵害人民權利。", "card": "法律有強制力、依法而治"}, {"id": "b_1", "src": "課本 學習會考 1（改成單選）", "q": "小康說：「有些人覺得應該廢除考試院和監察院，變成三權就好耶！」若發生小康提到的情形，下列說明何者正確？", "o": ["考試權回到司法權，監察權回到立法權", "監察權回到立法權，行政權將擁有考試權", "考試權回到司法權，司法權分出監察權", "監察權回到行政權，考試權回到立法權"], "a": 1, "ex": "原是複選題，答案是「監察權會回到立法權」和「行政權將擁有考試權」。從哪裡分出來就回到哪裡：考試權原本從行政權獨立、監察權原本從立法權獨立。", "card": "考監廢不廢"}, {"id": "b_2", "src": "課本 學習會考 2", "q": "四位同學討論：小康覺得應廢除考試院和監察院；瑜安說民調顯示廢除監察院的聲音較大，但也不到四成；宇廷說考試院發表聲明，請民眾正視其貫徹憲法公開徵選國家人才的功能；曉萱問同樣是由政府考試徵才，廢除考試院會怎樣嗎？根據上述說法及民調圖表，下列敘述何者正確？", "o": ["過半民眾支持廢除考試院與監察院", "民調結果可顯示公共意見的變動性", "廢除兩院後無法落實有限政府精神", "宇廷的說法凸顯考試權獨立的價值"], "a": 3, "ex": "A：瑜安說不到四成，不是過半。B：只有一次調查，只能看出意見的「差異」，看不出「變動」（要比較不同時間才看得出變動）。C：廢除後仍是三權分立，還是有限政府。D：考試院強調公開徵選人才，正是考試權獨立的價值。", "card": "考監廢不廢"}, {"id": "b_3", "src": "課本 學習會考 3", "q": "承上，曉萱問：「同樣是由政府考試徵才，如果廢除考試院會怎樣嗎？」下列何者最適合用來回答曉萱的提問？", "o": ["國會可能會形成專制壟斷的現象", "政府改採三權分立導致效率降低", "行政機關可能有濫用私人的弊端", "司法機關獨立審判制度受到影響"], "a": 2, "ex": "考試權從行政權獨立，是為了避免「濫用私人」。廢除考試院、考試權回到行政權，行政機關就可能只用自己人。A 國會專制是監察權的事。", "card": "五權分立（孫中山）"}, {"id": "r_0", "src": "課本 課後閱讀 延伸思考 1（改）", "q": "《學生輔導法》修法：行政院提出修正草案，再由立法院審查、各黨團溝通協調完成修法。參與這次修法的機關，涉及哪些權力的運作？", "o": ["行政權與立法權", "司法權與考試權", "監察權與司法權", "只有立法權"], "a": 0, "ex": "行政院提出草案（行政權），立法院審查通過（立法權）。這也是相互制衡：行政機關推政策要有立法機關制定的法律。", "card": "相互制衡"}, {"id": "r_1", "src": "課本 課後閱讀 延伸思考 2-(1)", "q": "「行政院推動政策保障學生輔導需求」屬於權力還是權利的行使？", "o": ["權力", "權利", "兩者都不是", "無法判斷"], "a": 0, "ex": "行政院是政府機關，推動政策是政府依法治理社會的職能，屬於（公）權力。", "card": "權力（公權力）"}, {"id": "r_2", "src": "課本 課後閱讀 延伸思考 2-(2)", "q": "「立法院經溝通協調以完成修法程序」屬於權力還是權利的行使？", "o": ["權利", "權力", "兩者都不是", "無法判斷"], "a": 1, "ex": "立法院制定、修改法律是立法權，屬於政府的權力。", "card": "權力（公權力）"}, {"id": "r_3", "src": "課本 課後閱讀 延伸思考 2-(3)", "q": "「學生得不經父母的同意即接受諮商」屬於權力還是權利？", "o": ["權力", "兩者都不是", "權利", "無法判斷"], "a": 2, "ex": "這是法律保障學生可以享有的利益（接受輔導諮商），屬於人民的權利。", "card": "權利"}, {"id": "k4_1", "src": "測驗卷 第 3 課 第 1 題", "q": "民主國家的政府權力受到限制，必須根據下列何者來行使其職權，並接受人民的監督與約束？", "o": ["《憲法》", "緊急命令", "命令", "道德"], "a": 0, "ex": "民主國家用憲法規範政府權力（有限政府），政府要依憲法行使職權。", "card": "有限政府"}, {"id": "k4_2", "src": "測驗卷 第 3 課 第 2 題", "q": "老師請各組用權利和權力造句：(1) 警察有權執行酒測，以保障用路人的（　）。(2) 人民為制衡政府（　），可走上街頭抗議。括號內依序應填入？", "o": ["權力、權利", "權力、權力", "權利、權力", "權利、權利"], "a": 2, "ex": "(1) 用路人是人民，受保障的是「權利」。(2) 人民要制衡的是政府的「權力」。", "card": "賦予權力、保障權利"}, {"id": "k4_3", "src": "測驗卷 第 3 課 第 3 題", "q": "張老師介紹人治與法治的差異時舉例：「阿富汗塔利班政府直接下令，要求該國女性必須在男性家人的陪同下才可以從事長途旅行，否則不該讓她們搭乘陸路運輸工具。」下列敘述何者最符合其中的涵義？", "o": ["限制政府的權力", "法律是保障人民的權利", "法律為人民意思的表現", "統治者的意思就是法律"], "a": 3, "ex": "政府直接下令、沒有經過民選代表依程序制定，是人治：統治者的意思就是法律。其他三個都是法治的特色。", "card": "人治"}, {"id": "k4_4", "src": "測驗卷 第 3 課 第 4 題（改）", "q": "張老師用一張圖說明民主國家如何透過《憲法》建構政府：《憲法》→（甲）→ 人民；《憲法》→（乙）→ 有限政府；人民 → 監督 → 有限政府。甲、乙依序為何？", "o": ["保障、規範", "規範、保障", "統治、規範", "規範、統治"], "a": 0, "ex": "課本圖 3-3-7：憲法「保障」人民的權利、「規範」政府的權力。", "card": "有限政府"}, {"id": "k4_5", "src": "測驗卷 第 3 課 第 5 題", "q": "「人治」與「法治」有所差異，下列四人對於人治的敘述，何者「不」正確？", "o": ["欣悅：統治者可以自行擴張或解釋法律", "家驊：法律能有效限制政府與統治者的權力", "惟如：統治者依自己的意思制定或修改法律", "子儀：統治者不受法律約束，且能快速推動他所想要的政策及法律"], "a": 1, "ex": "題目找「不正確」的人治敘述。法律能有效限制統治者的權力是「法治」的特色，放在人治就錯了。", "card": "人治 vs 法治：四個面向"}, {"id": "k4_6", "src": "測驗卷 第 3 課 第 6 題", "q": "公民老師說：「該制度是將國家權力分散到不同的機構，並透過彼此的牽制，防止權力過度集中而導致濫用，以保障人民權利的一種政治制度。」老師說的制度最可能是？", "o": ["中央集權", "均權制度", "分權制衡", "君權神授"], "a": 2, "ex": "分散到不同機構＝權力分立；彼此牽制＝相互制衡，合起來就是分權制衡。", "card": "相互制衡"}, {"id": "k4_7", "src": "測驗卷 第 3 課 第 7 題", "q": "在法治社會中，對於不適任之民選民意代表或行政首長，人民可行使下列何種職權，使其去職或收回其權力？", "o": ["創制", "罷免", "複決", "判刑"], "a": 1, "ex": "罷免＝讓民選公職人員去職，收回人民賦予的權力（課本圖 3-3-6）。", "card": "行使權利、收回權力"}, {"id": "k4_8", "src": "測驗卷 第 3 課 第 8 題", "q": "行政院的勞動部長到立法院針對「引進印度移工」政策做施政報告，並接受立法委員的質詢。上述情形最可用下列哪種憲政精神來形容？", "o": ["權力分立", "法治政治", "主權在民", "違憲審查制度"], "a": 0, "ex": "行政機關向立法機關報告、接受質詢，是不同機關各自行使權力並互相監督，屬於權力分立（分權制衡）的精神。", "card": "相互制衡"}, {"id": "k4_9", "src": "測驗卷 第 3 課 第 9 題", "q": "孫中山先生認為「三權分立」的學理並不完備，為補救「三權分立」所產生的「國會專制」流弊，主張將何種權力從立法權中獨立出來？", "o": ["行政權", "司法權", "考試權", "監察權"], "a": 3, "ex": "避免國會專制 → 監察權從立法權獨立；避免濫用私人 → 考試權從行政權獨立。", "card": "五權分立（孫中山）"}, {"id": "k4_10", "src": "測驗卷 第 3 課 第 10 題", "q": "警察對王大明說：「有人檢舉你在家中私藏毒品販售，我要進去搜查。」王大明說：「你有搜索票嗎？請你拿出來，若沒有，請你出去。」王大明的行為主要屬於下列何者？", "o": ["權利的表現", "主權的彰顯", "親權的行使", "公權力的行使"], "a": 0, "ex": "王大明是人民，主張住所不受非法侵入，是權利的表現（消極權利）。課本圖 3-3-4 就是這個例子。", "card": "權利"}, {"id": "k4_11", "src": "測驗卷 第 3 課 第 11 題（小考答錯）", "q": "在「三權分立」制度中，下列哪一種權力相當於所謂的「內閣」？", "o": ["立法權", "行政權", "司法權", "監察權"], "a": 1, "ex": "課本 p.160：行政機關（內閣）有行政權，負責執行政策；立法機關（國會）有立法權。容易把內閣和國會對調：國會才是開會訂法律的地方。", "card": "三權分立（孟德斯鳩）"}, {"id": "k4_12", "src": "測驗卷 第 3 課 第 12 題", "q": "甲：「政府不要管所有的事情，國家的權力應該受到限制。」乙：「民主國家的政府不能太有為，其權力必須受到人民的監督與約束。」兩人的見解最可能是在強調下列何者的重要？", "o": ["絕對權力", "有限政府", "人治社會", "嚴刑峻法"], "a": 1, "ex": "權力受限制、受人民監督與約束 → 有限政府。", "card": "有限政府"}, {"id": "k4_13", "src": "測驗卷 第 3 課 第 13 題（改）", "q": "我國的五權分立是行政、立法、司法、考試、監察五權相互制衡。若行政權要推動某政策，原則上是由哪一權所制定的法律作為推動依據？", "o": ["司法權", "立法權", "考試權", "監察權"], "a": 1, "ex": "課本 p.160：行政機關推動政策，須有立法機關制定的法律為依據。", "card": "相互制衡"}, {"id": "k4_14", "src": "測驗卷 第 3 課 第 14 題", "q": "民主國家建構有限政府，若行政機關有違法或不當的行為，使人民權益遭受損害，人民可依法定程序向哪一機關尋求協助，以保障其權益？", "o": ["司法機關", "立法機關", "考試機關", "監察機關"], "a": 0, "ex": "課本 p.160：行政機關的行為違法或不當而損害人民權益，人民可依法向司法機關尋求協助。", "card": "相互制衡"}, {"id": "k4_16", "src": "測驗卷 第 3 課 第 16 題", "q": "法國學者孟德斯鳩提出的學說與孫中山先生的「權力分立」理論，這兩套理論主要差異在下列哪些權力？", "o": ["行政權、立法權", "行政權、考試權", "考試權、監察權", "行政權、司法權"], "a": 2, "ex": "三權（行政、立法、司法）是兩邊都有的；五權多出的是考試權和監察權。", "card": "五權分立（孫中山）"}, {"id": "k4_17", "src": "測驗卷 第 3 課 第 17 題", "q": "學者提出的三權分立，其權力分別由不同機關獨立行使，下列哪一機關相當於所謂的「國會」？", "o": ["司法機關", "行政機關", "監察機關", "立法機關"], "a": 3, "ex": "國會＝立法機關（我國是立法院），負責制定法律。", "card": "三權分立（孟德斯鳩）"}, {"id": "k4_18", "src": "測驗卷 第 3 課 第 18 題", "q": "民主國家中的權力與權利有所差異，下列對於「權利」的敘述，何者正確？", "o": ["亦稱為公權力", "為一種強制與支配的力量", "法律保護人民所享有的利益", "海巡署查緝走私獲大批私菸為權利的表現"], "a": 2, "ex": "權利＝法律保護人民享有的利益。A、B 說的是權力；D 海巡署是政府機關，查緝走私是公權力。", "card": "權利"}, {"id": "k4_19", "src": "測驗卷 第 3 課 第 19 題", "q": "警察執行臨檢時，發現駕駛人騎車搖搖晃晃，於是對他進行酒測，結果超標，依違反交通法規開立罰單。上述警察的作為，稱為下列何者？", "o": ["人民權利的行使", "公權力的行使", "主權的行使", "親權的行使"], "a": 1, "ex": "警察代表政府，依法處罰違法的人，是公權力的行使（課本圖 3-3-3）。", "card": "權力（公權力）"}, {"id": "k4_20", "src": "測驗卷 第 3 課 第 20 題（小考答錯）", "q": "四位同學對於權力與權利的敘述，何者正確？建成：權力是指法律保護人民所享有的利益。怡如：權利是一種上對下支配的力量。友信：衛生局人員對餐廳進行衛生稽查並開立限期改善通知單，為公權力的行使。國忠：依《就業保險法》，失業勞工可向政府申請失業給付，為保障人民不受侵害的權利。", "o": ["建成", "怡如", "友信", "國忠"], "a": 2, "ex": "友信對：衛生局是政府，稽查開單是公權力。國忠錯在後半句：申請失業給付是「向國家請求利益」（積極權利），不是「保障人民不受侵害」（消極權利）。建成、怡如把權力和權利的定義對調了。", "card": "消極權利 vs 積極權利"}, {"id": "k4_21", "src": "測驗卷 第 3 課 第 21 題", "q": "公民老師講人治與法治時提到：「中國古代的秦始皇推行郡縣制度，直接派任官吏管理地方，以強化中央集權。」有關法律對統治者的影響，下列何者正確？", "o": ["政府依其法律推動政策", "法律是在限制政府權力", "法律淪為統治者的工具", "法律是人民意思的表現"], "a": 2, "ex": "秦始皇是君主專制，統治者自己決定、直接派官，屬於人治：法律是統治者的工具。其他三個都是法治。", "card": "人治"}, {"id": "k4_22", "src": "測驗卷 第 3 課 第 22 題（改）", "q": "孫中山提倡五權分立（甲 行政權、乙 考試權、丙 立法權、丁 監察權、戊 司法權）。為革除「三權分立」中濫用私人的弊端，他主張將 ① 從 ② 中獨立出來。①②依序為？", "o": ["乙、甲", "乙、丙", "丁、丙", "丁、戊"], "a": 0, "ex": "避免濫用私人 → 考試權（乙）從行政權（甲）獨立。丁、丙是「監察權從立法權獨立」，那是為了避免國會專制。", "card": "五權分立（孫中山）"}, {"id": "k4_23", "src": "測驗卷 第 3 課 第 23 題（原卷 D 誤植，改成立法機關）", "q": "根據民主國家分權制衡的體制與原則，我國政府執行「班班有冷氣」的政策時，應是由下列哪一機關來負責？", "o": ["司法機關", "考試機關", "行政機關", "立法機關"], "a": 2, "ex": "執行政策是行政機關（行政院、教育部）的工作。", "card": "相互制衡"}, {"id": "k4_24", "src": "測驗卷 第 3 課 第 24 題", "q": "勝利國是一個民主國家，採行法治政治。下列對於該國法律的敘述，何者「不」正確？", "o": ["法律執行標準明確", "制定法律目的在鞏固政府的權力", "透過人民選出的代表依一定程序制定或修改法律", "法律經由民意代表討論和表決形成，能實踐「主權在民」的精神"], "a": 1, "ex": "找不正確的。法治的法律目的是限制政府權力、保障人民權利；「鞏固權力」是人治。", "card": "人治 vs 法治：四個面向"}, {"id": "k4_25", "src": "測驗卷 第 3 課 第 25 題（改）", "q": "仁國上臺報告人治與法治（前者人治、後者法治）。甲 法律的制定者：統治者／人民選出的代表。乙 法律執行的標準：標準明確／標準不明確。丙 法律對統治者的影響：統治者不受法律約束／統治者須依法而治。丁 法律存在的目的：保障統治者的權力／保障人民權利。其中一項錯誤，應是哪一項？", "o": ["甲", "乙", "丙", "丁"], "a": 1, "ex": "乙對調了：人治的執行標準會隨統治者改變（不明確），法治才是標準明確。", "card": "人治 vs 法治：四個面向"}, {"id": "k4_26", "src": "測驗卷 第 3 課 第 26 題", "q": "許多民主國家為避免政府濫權而侵害人民的權利，常設計制度約束政府。下列何者曾指出：「權力使人腐化；絕對的權力使人絕對的腐化」？", "o": ["孫中山", "洛克", "孟德斯鳩", "艾克頓爵士"], "a": 3, "ex": "課本 p.160：英國學者艾克頓爵士。孟德斯鳩是三權分立、孫中山是五權分立。", "card": "權力使人腐化"}, {"id": "k4_27", "src": "測驗卷 第 3 課 第 27 題", "q": "許多民主國家無論採用何種制度，都會很明確地將政府職權及運作方式規範在下列何者中，以建立一個權力受人民約束與監督的政府？", "o": ["行政法", "《民法》", "《憲法》", "《刑法》"], "a": 2, "ex": "規範政府職權、建立有限政府的是憲法。", "card": "有限政府"}, {"id": "k4_28", "src": "測驗卷 第 3 課 第 28 題（題組）", "q": "閱讀：「為強化防逃機制，【甲】法院或檢察官在必要時可依法命令被告『接受適當的科技設備監控』，也就是俗稱的『電子腳鐐』。被監控人不得任意外出，也可防止被告騷擾證人或潛逃出境。但也有學者認為配戴電子腳鐐的人容易被標籤化，與人性尊嚴、人格權的保障有衝突的疑慮。」依第一段內容，下列說明何者符合其意？", "o": ["我國為人治的社會", "政府官員必須依法行政", "法律是統治者用來限制人民的工具", "法官可基於自己意志命被告接受科技設備監控"], "a": 1, "ex": "關鍵字「依法命令」：法院、檢察官要有法律依據才能這樣做，表示政府官員必須依法行政（法治）。D 錯在「基於自己意志」。", "card": "法治"}, {"id": "k4_29", "src": "測驗卷 第 3 課 第 29 題（題組）", "q": "承上題電子腳鐐的選文，有關【甲】法院或檢察官依法命令被告接受科技設備監控，下列敘述何者正確？", "o": ["親權的行使", "公權力的行使", "人民權利的行使", "國家主權的行使"], "a": 1, "ex": "法院、檢察官是政府機關，依法限制被告的行動，是強制的力量 → 公權力的行使。", "card": "權力（公權力）"}, {"id": "k4_30", "src": "測驗卷 第 3 課 第 30 題（題組）", "q": "承上題電子腳鐐的選文：政府用電子腳鐐防止被告逃跑，但學者擔心侵害被告的人性尊嚴與人格權。上述內容所探討的主題，與下列何者最相關？", "o": ["權力與權利的關聯", "人治與法治的差異", "民主與法治的衝突", "國家與政府的差異"], "a": 0, "ex": "一邊是政府的公權力（監控），一邊是人民的權利（人性尊嚴），討論的是權力與權利之間的關係。", "card": "賦予權力、保障權利"}]};
+const BUILD = "11/28 23:06";
+const LOG_URL = "https://script.google.com/macros/s/AKfycbyyDAoND78F63e3cKMtTkkSG1w-U2MCZtVzbQXuttB3PECj6hHElKtQInaRbRbb2sXT/exec";
+/* ───────── 進度存手機 ───────── */
+const KEY = "n8v5-civ3";
+let S = {done:{}, wrong:{}, right:{}, step:{}};
+try { const j = JSON.parse(localStorage.getItem(KEY)||"null"); if (j) S = Object.assign(S, j); } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+/* ───────── 後台紀錄（與英文站同一張表，L 欄＝課次代號）───────── */
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let DEV = "", SID = uid();
+try { DEV = localStorage.getItem("n8v5-dev") || ""; if (!DEV){ DEV = uid().slice(-6); localStorage.setItem("n8v5-dev", DEV); } } catch(e){ DEV = "nostore"; }
+const LOGQ = "n8v5-civ3-logq"; let LQ = [];
+try { LQ = JSON.parse(localStorage.getItem(LOGQ)||"[]") || []; } catch(e){}
+function saveLQ(){ try{ localStorage.setItem(LOGQ, JSON.stringify(LQ)); }catch(e){} }
+function logEv(ev){
+  LQ.push(Object.assign({id:uid(), ts:Date.now(), dev:DEV, sid:SID, v:BUILD}, ev));
+  if (LQ.length > 2000) LQ = LQ.slice(-2000);
+  saveLQ(); clearTimeout(logEv.t); logEv.t = setTimeout(flushLog, 3000);
+}
+let flushing = false;
+async function flushLog(leaving){
+  if (!LOG_URL || flushing || !LQ.length || navigator.onLine === false) return;
+  flushing = true;
+  const batch = LQ.slice(0, leaving ? 30 : 200);
+  try {
+    const r = await fetch(LOG_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({app:D.app, events:batch}), redirect:"follow", keepalive:!!leaving});
+    const j = await r.json();
+    if (j && j.ok){ const done = new Set(batch.map(e=>e.id)); LQ = LQ.filter(e=>!done.has(e.id)); saveLQ(); flushing=false; if (LQ.length && !leaving) return flushLog(); }
+  } catch(e){}
+  flushing = false;
+}
+window.addEventListener("online", ()=>flushLog());
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="hidden") flushLog(true); });
+setTimeout(()=>flushLog(), 2000);
+function logAns(o){ logEv(Object.assign({k:"ans", L:"civ3", src:"公民L3", c:"", cn:""}, o)); }
+
+/* ───────── 小工具 ───────── */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const app = $("#app");
+const Q = Object.fromEntries(D.questions.map(q=>[q.id,q]));
+const CARDS = {}; D.days.forEach(d=>d.cards.forEach(c=>{ CARDS[c.t]=c; }));
+const dayOf = id => D.days.find(d=>d.id===+id);
+function page(title, body, back){
+  // 每一頁右上角都有「返回首頁」：內頁回這一課的首頁；這一課的首頁則回社會站首頁（index.html）
+  const home = back===undefined ? `<button class="home" onclick="location.href='./'">↩ 社會站首頁</button>` : `<button class="home" onclick="location.hash='#/'">🏠 首頁</button>`;
+  app.innerHTML = `<header class="top">${back!==undefined?`<button class="back" onclick="location.hash='${back}'">←</button>`:""}<h1>${title}</h1>${home}</header>${body}`;
+  window.scrollTo(0,0);
+}
+const tile = (ic,name,desc,href,cls="") => `<button class="tile ${cls}" onclick="location.hash='${href}'"><span class="ic">${ic}</span><b>${name}</b><small>${desc}</small></button>`;
+const ERAS = D.eras || [];
+// 卡片欄位與加練方塊的文字（公民頁和歷史頁不同，由內容檔 LABELS 決定，11/28）
+const LB = Object.assign({when:"⏳", where:"📍", ctx:"前因後果", big:"這幾天要一直想的大問題", pool:"段考原題加練", pooldesc:"112～114 學年段考考過的本課題目，隨機 10 題", poolnote:"112、113、114 學年第一次段考考過的本課題目共 {n} 題，隨機抽 10 題。有圖的題目已改成文字敘述；114 學年沒有公布解答，答案是 AI 判讀的。"}, D.labels||{});
+// 一張重點卡：標題 → 時間軸（亮出所屬時代）→ 年代／地點 → 一句話 → 前因後果 → 想一想（點開看提示）→ 考什麼
+function cardHTML(c){
+  const tl = ERAS.length? `<div class="tl">${ERAS.map(e=>`<span class="${(c.era||[]).includes(e)?"on":""}">${e}</span>`).join("")}</div>`:"";
+  return `<div class="card flash"><div class="t">${esc(c.t)}</div>${tl}
+  <div class="meta"><span>${LB.when} ${esc(c.when||"")}</span><span>${LB.where} ${esc(c.where||"")}</span></div>
+  <div class="zh">${esc(c.zh)}</div>
+  ${c.ctx?`<div class="ctx"><b>${LB.ctx}</b>${esc(c.ctx)}</div>`:""}
+  ${c.ask?`<details class="ask"><summary>💭 ${esc(c.ask)}</summary><div class="hint">${esc(c.hint||"")}</div></details>`:""}
+  <div class="why">${esc(c.why)}</div></div>`;
+}
+const bigHTML = d => d.big? `<div class="bigq"><b>${LB.big}</b>${esc(d.big)}</div>`:"";
+const cardRef = name => { const c=CARDS[name]; return c? `<div class="cardref"><b>回去看卡：${esc(c.t)}</b>${esc(c.zh)}${c.when?`<div class="muted" style="font-size:13px;margin-top:4px">${LB.when} ${esc(c.when)}</div>`:""}</div>` : ""; };
+
+/* ═════════ 首頁 ═════════ */
+function vHome(){
+  const nW = Object.keys(S.wrong).filter(id=>S.wrong[id]>0).length;
+  const dayTile = d => { const r=S.done[d.id]; return tile("📅", d.title, r?`做過了：寫題對 ${r.ok}/${r.n}，可以再練一次`:`${d.page}`, `#/d/${d.id}`, r?"done":""); };
+  page("公民 L3 政府與權力分立", `<p class="sub">康軒八上公民第 3 課「政府與權力分立」。每天 20 分鐘：讀重點卡 → 排順序／配對 → 寫題 → 看錯題。</p>
+  <h2>三天進度</h2><div class="tiles">${D.days.map(dayTile).join("")}</div>
+  <h2>多練一點</h2><div class="tiles">
+    ${tile("📕","錯題本",`${nW} 題（答對就離開錯題本）`,"#/wrong")}
+    ${tile("📄",LB.pool,LB.pooldesc,"#/pool")}
+    ${tile("🗂","全部重點卡","三天的卡一次看完","#/cards")}
+    ${tile("↩","回社會站首頁","選別的課或段考原題","#/back")}
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:24px">版本 ${BUILD}。進度存在這支手機裡。</p>`);
+}
+
+/* ═════════ 一天的流程 ═════════ */
+let F = null;   // 目前這一天的流程狀態
+function stepsOf(d){ const s=["cards"]; if(d.order) s.push("order"); if(d.match) s.push("match"); s.push("quiz"); if(d.id===D.days.length) s.push("mix"); return s; }
+const STEP_NAME = {cards:"讀重點卡", order:"排順序", match:"配對", quiz:"寫題", mix:"總複習"};
+function vDay(id, step){
+  const d = dayOf(id); if(!d) return route("#/");
+  const steps = stepsOf(d);
+  if (!F || F.day!==d.id){ F = {day:d.id, i:0, card:0, doneSteps:{}}; }
+  if (step!==undefined) F.i = Math.max(0, Math.min(steps.length-1, +step));
+  const cur = steps[F.i];
+  const head = `<div class="steps">${steps.map((s,i)=>`<span class="${i===F.i?"on":F.doneSteps[s]?"ok":""}">${i+1} ${STEP_NAME[s]}</span>`).join("")}</div>`;
+  ({cards:vCards, order:vOrder, match:vMatch, quiz:vQuiz, mix:vMix})[cur](d, head);
+}
+function nextStep(){ const d=dayOf(F.day); const steps=stepsOf(d); F.doneSteps[steps[F.i]]=true; if (F.i+1<steps.length){ F.i++; vDay(d.id); } else { location.hash="#/"; } }
+const nextBtn = () => `<button class="btn" onclick="nextStep()">這一步完成，下一步 →</button>`;
+
+/* ── 1. 重點卡 ── */
+function vCards(d, head){
+  const n=d.cards.length; const i=Math.min(F.card, n-1); const c=d.cards[i];
+  page(d.title, `${head}${F.i===0&&i===0?`<p class="sub">${esc(d.intro)}</p>${bigHTML(d)}`:""}
+  <div class="sub">卡 ${i+1} / ${n}<span class="muted" style="float:right;font-size:12px">${esc(d.page)}</span></div><div class="prog"><i style="width:${(i+1)/n*100}%"></i></div>
+  ${cardHTML(c)}
+  <div class="row"><button class="btn ghost" ${i===0?"disabled":""} onclick="F.card=${i-1};vDay(${d.id})">← 上一張</button>
+  ${i<n-1?`<button class="btn" onclick="F.card=${i+1};vDay(${d.id})">下一張 →</button>`:`<button class="btn" onclick="nextStep()">讀完了，下一步 →</button>`}</div>
+  <button class="btn ghost sm" style="margin-top:16px" onclick="location.hash='#/cards/${d.id}'">一次看這天全部的卡</button>`, "#/");
+  logEv({k:"view", page:`civ3/d${d.id}/card${i+1}`});
+}
+function vAllCards(dayId){
+  const ds = dayId? [dayOf(dayId)] : D.days;
+  page("全部重點卡", ds.map(d=>`<h2>${esc(d.title)}</h2>${bigHTML(d)}`+d.cards.map(cardHTML).join("")).join(""), dayId?`#/d/${dayId}`:"#/");
+}
+
+/* ── 2. 排順序：點候選區的卡片依序放進答案區 ── */
+let OD = null;
+// 🔴 onclick 屬性裡不能塞字串內容（會把 HTML 弄壞），一律用索引叫全域函式
+function odPush(i){ OD.ans.push(OD.left[i]); OD.render(); }
+function odPop(i){ OD.ans.splice(i,1); OD.render(); }
+function vOrder(d, head){
+  const o=d.order;
+  if (!OD || OD.day!==d.id){ OD={day:d.id, pool:shuffle(o.items), ans:[], sent:false}; }
+  OD.render = () => {
+    OD.left = OD.pool.filter(x=>!OD.ans.includes(x));
+    let verdict="";
+    if (OD.sent){
+      const allOk = OD.ans.every((x,i)=>x===o.items[i]);
+      verdict = `<div class="verdict ${allOk?"ok":"ng"}">${allOk?"✅ 全部排對！":"❌ 有幾個位置不對"}</div>
+      ${allOk?"":`<div class="ex"><b>正確順序：</b><ol class="list">${o.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`}
+      <div class="row"><button class="btn ghost" onclick="OD=null;vDay(${d.id})">再排一次</button>${nextBtn()}</div>`;
+    }
+    page(d.title, `${head}<h3>${esc(o.title)}</h3><p class="sub">${esc(o.hint)}</p>
+    <div class="muted">答案區（由早到晚）</div>
+    <div class="chips" id="ans">${OD.ans.map((x,i)=>`<button class="chip ${OD.sent?(x===o.items[i]?"ok":"ng"):""}" ${OD.sent?"disabled":""} onclick="odPop(${i})"><span class="n">${i+1}</span>${esc(x)}</button>`).join("")||`<span class="muted">還沒放東西，從下面點</span>`}</div>
+    <div class="muted">候選區</div>
+    <div class="chips" id="cand">${OD.left.map((x,i)=>`<button class="chip" onclick="odPush(${i})">${esc(x)}</button>`).join("")||`<span class="muted">都放上去了</span>`}</div>
+    ${OD.sent?"":`<button class="btn" id="send" ${OD.left.length?"disabled":""}>送出答案</button>`}
+    ${verdict}`, "#/");
+    const b=$("#send"); if (b) b.onclick=()=>{ OD.sent=true; const ok=OD.ans.every((x,i)=>x===o.items[i]); logAns({sec:d.title, qid:`order${d.id}`, t:"order", q:o.title, given:OD.ans.join("→"), ans:o.items.join("→"), ok:ok?1:0}); OD.render(); };
+  };
+  OD.render();
+}
+
+/* ── 3. 配對：點左邊一個再點右邊一個 ── */
+let MD = null;
+function mdSel(i){ MD.sel = MD.lefts[i]; MD.render(); }
+function mdPick(i){ if (MD.sel){ MD.pairs[MD.sel] = MD.rights[i]; MD.sel = null; } MD.render(); }
+function mdDel(i){ delete MD.pairs[Object.keys(MD.pairs)[i]]; MD.render(); }
+function vMatch(d, head){
+  const m=d.match;
+  if (!MD || MD.day!==d.id){ MD={day:d.id, right:shuffle(m.pairs.map(p=>p[1])), sel:null, pairs:{}, sent:false}; }
+  const correct = Object.fromEntries(m.pairs);
+  MD.render = () => {
+    const used = new Set(Object.values(MD.pairs));
+    MD.lefts = m.pairs.map(p=>p[0]).filter(l=>!(l in MD.pairs));
+    MD.rights = MD.right.filter(r=>!used.has(r));
+    let verdict="";
+    if (MD.sent){
+      const nOk = m.pairs.filter(p=>MD.pairs[p[0]]===p[1]).length;
+      verdict = `<div class="verdict ${nOk===m.pairs.length?"ok":"ng"}">${nOk===m.pairs.length?"✅ 全部配對！":`❌ 對了 ${nOk} / ${m.pairs.length} 組`}</div>
+      ${nOk===m.pairs.length?"":`<div class="ex"><b>正確配法：</b><ul class="list">${m.pairs.filter(p=>MD.pairs[p[0]]!==p[1]).map(p=>`<li>${esc(p[0])} ↔ ${esc(p[1])}</li>`).join("")}</ul></div>`}
+      <div class="row"><button class="btn ghost" onclick="MD=null;vDay(${d.id})">再配一次</button>${nextBtn()}</div>`;
+    }
+    page(d.title, `${head}<h3>${esc(m.title)}</h3><p class="sub">${esc(m.hint)}</p>
+    <div class="pairs" id="pairs">${Object.entries(MD.pairs).map(([l,r],i)=>`<button class="chip ${MD.sent?(correct[l]===r?"ok":"ng"):"on"}" ${MD.sent?"disabled":""} onclick="mdDel(${i})">${esc(l)} ↔ ${esc(r)}${MD.sent?"":" ×"}</button>`).join("")}</div>
+    ${MD.lefts.length?`<div class="cols"><div id="lefts">${MD.lefts.map((l,i)=>`<button class="chip ${MD.sel===l?"on":""}" onclick="mdSel(${i})">${esc(l)}</button>`).join("")}</div>
+    <div id="rights">${MD.rights.map((r,i)=>`<button class="chip" onclick="mdPick(${i})">${esc(r)}</button>`).join("")}</div></div>
+    <p class="muted">${MD.sel?`已選「${esc(MD.sel)}」，再點右邊一個`:"先點左邊一個"}</p>`:""}
+    ${MD.sent?"":`<button class="btn" id="send" ${MD.lefts.length?"disabled":""}>送出答案</button>`}
+    ${verdict}`, "#/");
+    const b=$("#send"); if (b) b.onclick=()=>{ MD.sent=true; const nOk=m.pairs.filter(p=>MD.pairs[p[0]]===p[1]).length; logAns({sec:d.title, qid:`match${d.id}`, t:"match", q:m.title, given:Object.entries(MD.pairs).map(x=>x.join("↔")).join("；"), ans:m.pairs.map(x=>x.join("↔")).join("；"), ok:nOk===m.pairs.length?1:0, n:m.pairs.length, nok:nOk}); MD.render(); };
+  };
+  MD.render();
+}
+
+/* ── 4. 寫題（選擇題，即答即回饋）── */
+let QZ = null;
+function startQuiz(opt){ QZ = Object.assign({i:0, ok:0, wrong:[], picked:null, qt:Date.now()}, opt); vQuizQ(); }
+function vQuizQ(){
+  const qs=QZ.qs, i=QZ.i, q=qs[i];
+  if (i>=qs.length) return vQuizEnd();
+  const picked = QZ.picked;
+  page(QZ.title, `<div class="sub">${i+1} / ${qs.length}<span class="muted" style="float:right;font-size:12px">${esc(q.src)}</span></div><div class="prog"><i style="width:${i/qs.length*100}%"></i></div>
+  <div class="card"><p style="margin:0 0 12px;font-size:17px">${esc(q.q)}</p>
+  ${q.o.map((o,k)=>`<button class="opt ${picked===null?"":k===q.a?"ok":k===picked?"ng":""}" ${picked===null?"":"disabled"} onclick="pickOpt(${k})">(${"ABCD"[k]}) ${esc(o)}</button>`).join("")}
+  ${picked===null?"":`<div class="verdict ${picked===q.a?"ok":"ng"}">${picked===q.a?"✅ 答對":"❌ 答錯，正確答案是 ("+"ABCD"[q.a]+")"}</div>
+  <div class="ex">${esc(q.ex)}<span class="src sp-atom">來源：${esc(q.src)}</span></div>${picked===q.a?"":cardRef(q.card)}
+  <button class="btn" onclick="QZ.i++;QZ.picked=null;QZ.qt=Date.now();vQuizQ()">${i+1<qs.length?"下一題 →":"看結果"}</button>`}
+  </div>`, QZ.back);
+}
+function pickOpt(k){
+  const q=QZ.qs[QZ.i]; if (QZ.picked!==null) return;
+  QZ.picked=k; const ok = k===q.a;
+  if (ok){ QZ.ok++; S.right[q.id]=(S.right[q.id]||0)+1; if (S.wrong[q.id]) S.wrong[q.id]=0; }
+  else { QZ.wrong.push(q.id); S.wrong[q.id]=(S.wrong[q.id]||0)+1; }
+  save();
+  logAns({sec:QZ.title, qid:q.id, t:"mc", q:q.q, given:"ABCD"[k]+" "+q.o[k], ans:"ABCD"[q.a]+" "+q.o[q.a], ok:ok?1:0, ms:Date.now()-QZ.qt, from:q.src});
+  vQuizQ();
+}
+function vQuizEnd(){
+  const n=QZ.qs.length;
+  if (QZ.onDone) QZ.onDone(QZ.ok, n);
+  page(QZ.title, `<div class="card"><div class="big">${QZ.ok} / ${n}</div><p class="sub" style="text-align:center">${QZ.ok===n?"全對！":QZ.ok>=n*0.7?"不錯，錯的再看一次就穩了":"沒關係，錯的題目都進錯題本了，明天再練"}</p></div>
+  ${QZ.wrong.length?`<h2>這次錯的</h2>${QZ.wrong.map(id=>{const q=Q[id];return `<div class="card"><p style="margin:0 0 8px">${esc(q.q)}</p><div class="ex"><b>正確答案 (${"ABCD"[q.a]}) ${esc(q.o[q.a])}</b><br>${esc(q.ex)}</div>${cardRef(q.card)}</div>`;}).join("")}`:""}
+  ${QZ.next?`<button class="btn" onclick="${QZ.next}">${QZ.nextLabel||"下一步 →"}</button>`:""}
+  <button class="btn ghost" onclick="location.hash='${QZ.back}'">回上一頁</button>`, QZ.back);
+}
+function vQuiz(d, head){
+  const qs = d.main.map(id=>Q[id]);
+  page(d.title, `${head}<div class="card"><h3 style="margin-top:0">寫題：${qs.length} 題</h3><p class="sub">講義、課本和段考考過的題目。答錯會馬上看到解析，還會告訴你回哪張卡。</p>
+  <button class="btn" id="go">開始寫題</button></div>`, "#/");
+  $("#go").onclick=()=>startQuiz({title:d.title.replace(/｜.*/,"")+" 寫題", qs, back:`#/d/${d.id}`, next:"nextStep()", nextLabel: d.id===D.days.length?"去總複習 →":"完成今天的練習 →",
+    onDone:(ok,n)=>{ S.done[d.id]={ok,n,ts:Date.now()}; save(); }});
+}
+/* ── 5. 最後一天總複習：先抽前兩天錯的，不夠再從段考題補 ── */
+function mixQs(){
+  const wrongIds = Object.keys(S.wrong).filter(id=>S.wrong[id]>0 && Q[id]);
+  let qs = shuffle(wrongIds).slice(0,6).map(id=>Q[id]);
+  if (qs.length<6){ const pool = D.days.flatMap(d=>d.pool).filter(id=>!wrongIds.includes(id)); qs = qs.concat(shuffle(pool).slice(0, 6-qs.length).map(id=>Q[id])); }
+  return qs;
+}
+function vMix(d, head){
+  page(d.title, `${head}<div class="card"><h3 style="margin-top:0">總複習 6 題</h3><p class="sub">先抽你前幾天答錯的題目，不夠再從段考題裡補。</p><button class="btn" id="go">開始</button></div>`, "#/");
+  $("#go").onclick=()=>startQuiz({title:"總複習", qs:mixQs(), back:`#/d/${d.id}`, next:"nextStep()", nextLabel:"三天全部完成 🎉"});
+}
+/* ── 錯題本、段考題加練 ── */
+function vWrong(){
+  const ids = Object.keys(S.wrong).filter(id=>S.wrong[id]>0 && Q[id]);
+  page("錯題本", `<div class="card"><p class="sub" style="margin-top:0">${ids.length?`現在有 ${ids.length} 題。答對一次就離開錯題本。`:"錯題本是空的，去寫題吧。"}</p>${ids.length?`<button class="btn" id="go">練這 ${ids.length} 題</button>`:""}</div>
+  ${ids.map(id=>`<div class="card" style="padding:12px 16px"><div class="sub">${esc(Q[id].q)}</div><div class="muted" style="font-size:12px">錯 ${S.wrong[id]} 次・${esc(Q[id].src)}</div></div>`).join("")}`, "#/");
+  const b=$("#go"); if (b) b.onclick=()=>startQuiz({title:"錯題本", qs:shuffle(ids).map(id=>Q[id]), back:"#/wrong"});
+}
+function vPool(){
+  const all = D.days.flatMap(d=>d.pool.concat(d.main)).filter(id=>new RegExp(LB.poolre||"^e1").test(id));
+  page(LB.pool, `<div class="card"><p class="sub" style="margin-top:0">${esc(LB.poolnote.replace("{n}", all.length))}</p><button class="btn" id="go">抽 10 題</button></div>`, "#/");
+  $("#go").onclick=()=>startQuiz({title:LB.pool, qs:shuffle(all).slice(0,10).map(id=>Q[id]), back:"#/pool"});
+}
+
+/* ═════════ 路由 ═════════ */
+function route(h){
+  if (h!==undefined && location.hash!==h){ location.hash=h; return; }
+  const p=(location.hash||"#/").slice(2).split("/");
+  logEv({k:"view", page:"civ3/"+((location.hash||"#/").slice(2)||"home")});
+  if (p[0]==="d") return vDay(p[1], p[2]);
+  if (p[0]==="wrong") return vWrong();
+  if (p[0]==="pool") return vPool();
+  if (p[0]==="cards") return vAllCards(p[1]?+p[1]:0);
+  if (p[0]==="back") { location.href="./"; return; }
+  vHome();
+}
+window.addEventListener("hashchange", ()=>route());
+route();
+</script>
+<!--STEPPLAY-->
+<script>
+/* stepplay.js — 國中學習站共用「一步一步看」解說播放器（2026-10-24）
+ * 原始檔：D:\Zettelkasten\20_教學\_共用\stepplay.js。各站產生器 build 時把整支內嵌進網頁，🔴 改這支、不要改產出的 html。
+ *
+ * 做法：把一段解析 HTML 依「換行、＝、→、，。；：」切成好幾步（標籤不拆，根號、分數、SVG 跟著所在的步出現），
+ * 一次亮一步，新出現的那步有淡入＋螢光底；下方有 上一步／下一步／自動播放／全部顯示。
+ *
+ * 用法：
+ *   StepPlay.mount(el, html)          把 html 放進 el 並做成播放器
+ *   StepPlay.enhance(el)              把 el 現有內容做成播放器（已做過就重來一次）
+ *   StepPlay.watch("選擇器, 選擇器")   之後這些元素一出現或內容一換，就自動做成播放器（給手寫頁、各站引擎用）
+ *   在元素加 class="sp-skip" 或 data-sp="off" 就不切步。
+ */
+(function (root) {
+  "use strict";
+  if (root.StepPlay) return;
+
+  var CSS =
+    ".sp-u,.sp-e{transition:opacity .25s}" +
+    ".sp-off{display:none!important}" +
+    ".sp-new{animation:spIn .55s ease-out both;border-radius:4px}" +
+    "@keyframes spIn{0%{opacity:0;transform:translateY(6px);background:rgba(255,214,10,.55)}" +
+    "60%{opacity:1;transform:none;background:rgba(255,214,10,.45)}100%{opacity:1;background:transparent}}" +
+    ".sp-u{display:inline}" +
+    ".sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:14px}" +
+    ".sp-bar button{font:inherit;font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.18);" +
+    "background:#fff;color:#1f2937;cursor:pointer;line-height:1.3}" +
+    ".sp-bar button:disabled{opacity:.4;cursor:default}" +
+    ".sp-bar .sp-next{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}" +
+    ".sp-bar .sp-cnt{color:#6b7280;margin-left:auto;font-variant-numeric:tabular-nums}" +
+    ".sp-bar .sp-dots{display:inline-flex;gap:3px}" +
+    ".sp-bar .sp-dots i{width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block}" +
+    ".sp-bar .sp-dots i.on{background:#2563eb}" +
+    "@media (prefers-color-scheme:dark){.sp-bar button{background:#1f2937;color:#e5e7eb;border-color:#4b5563}" +
+    ".sp-bar .sp-next{background:#3b82f6;border-color:#3b82f6;color:#fff}.sp-bar .sp-cnt{color:#9ca3af}" +
+    "@keyframes spIn{0%{opacity:0;transform:translateY(6px);background:rgba(250,204,21,.35)}" +
+    "60%{opacity:1;transform:none;background:rgba(250,204,21,.28)}100%{opacity:1;background:transparent}}}" +
+    "@media (prefers-reduced-motion:reduce){.sp-new{animation:none}}";
+
+  function injectCss() {
+    if (document.getElementById("sp-css")) return;
+    var s = document.createElement("style");
+    s.id = "sp-css";
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  // 每一步最少幾個字，太短的併到前一步（避免「＝72」單獨一步太碎時可調）
+  var MIN_CHARS = 3, MAX_STEPS = 9;
+  // 斷點：在 ＝ → ≈ ⇒ 之前斷；在 ，。；：！？ 之後斷
+  var SPLIT = /(?=[＝→≈⇒])|(?<=[，。；：！？])/;
+  // 不切開、整塊跟著出現的元素（SVG、圖、公式小圖）
+  var ATOMIC = { SVG: 1, IMG: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, INPUT: 1, BUTTON: 1, SELECT: 1 };
+
+  function splitText(t) {
+    try { return t.split(SPLIT); } catch (e) { return t.split(/(?=[＝→])/); } // 舊瀏覽器沒有 lookbehind
+  }
+
+  /* 走過 el 的所有節點，把文字切成 .sp-u，每個片段標第幾步；回傳總步數 */
+  function tag(el) {
+    var step = 0, chars = 0, started = false, units = [], needBr = false, prose = false; // prose＝這一行已經出現中文說明
+    function bump(soft, minc) { // 開新的一步（目前這步字太少就不開）；soft＝從句中切開的，要自己補換行
+      if (started && chars >= (minc || MIN_CHARS)) { step++; chars = 0; needBr = !!soft; }
+      else if (!soft) needBr = false;
+    }
+    function br() { // 每一步從新的一行開始（10/24 使用者要求）
+      needBr = false;
+      var b = document.createElement("br"); b.className = "sp-e sp-br"; b.dataset.s = step; units.push(b); return b;
+    }
+    function walk(node) {
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function (n) {
+        if (n.nodeType === 3) {
+          var t = n.nodeValue;
+          if (!t) return;
+          if (!t.trim()) { // 純空白：跟著前一步
+            var w = document.createElement("span"); w.className = "sp-u"; w.dataset.s = step;
+            n.parentNode.insertBefore(w, n); w.appendChild(n); units.push(w); return;
+          }
+          var parts = splitText(t), frag = document.createDocumentFragment();
+          parts.forEach(function (p, i) {
+            if (!p) return;
+            var eqHead = /^[＝→≈⇒]/.test(p);
+            // 說明句子裡的算式（這一行前面已經有中文）不在「＝」「→」拆行，整句留在同一行（10/24 使用者要求）
+            if (eqHead && prose) {
+              var last = frag.lastChild || (units.length ? units[units.length - 1] : null);
+              if (i > 0 && last && last.classList && last.classList.contains("sp-u")) { last.textContent += p; chars += p.length; return; }
+            } else if (i > 0 || eqHead) bump(true, eqHead ? 5 : 0); // 「1＋3＝4」這種短算式不拆
+            if (needBr) { frag.appendChild(br()); p = p.replace(/^\s+/, ""); if (!p) return; }
+            var s = document.createElement("span"); s.className = "sp-u"; s.dataset.s = step;
+            s.textContent = p; frag.appendChild(s); units.push(s);
+            if (/[一-鿿]/.test(p)) prose = true;
+            chars += p.replace(/\s/g, "").length; started = true;
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) {
+          var tn = n.tagName.toUpperCase();
+          if (tn === "BR") { prose = false; bump(); n.classList.add("sp-e"); n.dataset.s = step; units.push(n); return; } // 換行跟著下一步出現
+          if (n.classList.contains("sp-bar")) return;
+          if (ATOMIC[tn] || n.classList.contains("xc") || n.classList.contains("sp-atom")) {
+            if (needBr) n.parentNode.insertBefore(br(), n);
+            n.classList.add("sp-e"); n.dataset.s = step; units.push(n); started = true; chars += 2; return;
+          }
+          var block = /^(P|DIV|LI|TR|H[1-6]|TABLE|UL|OL|BLOCKQUOTE)$/.test(tn);
+          if (block) { prose = false; bump(); }
+          walk(n);
+          if (block) bump();
+        }
+      });
+    }
+    walk(el);
+    var n = units.length ? (+units[units.length - 1].dataset.s + 1) : 0;
+    // 步數太多就等比例合併
+    if (n > MAX_STEPS) {
+      var r = n / MAX_STEPS;
+      units.forEach(function (u) { u.dataset.s = Math.floor(+u.dataset.s / r); });
+      n = MAX_STEPS;
+    }
+    // 每個元素的「出現步」＝它裡面最早的那一步（根號上的橫線、分數線才不會先跑出來）
+    var all = el.querySelectorAll("*");
+    for (var i = all.length - 1; i >= 0; i--) {
+      var e = all[i];
+      if (e.classList.contains("sp-u") || e.classList.contains("sp-e") || e.closest(".sp-bar")) continue;
+      var m = Infinity, d = e.querySelectorAll(".sp-u,.sp-e");
+      for (var j = 0; j < d.length; j++) m = Math.min(m, +d[j].dataset.s);
+      if (m !== Infinity) { e.dataset.s = m; e.classList.add("sp-w"); }
+    }
+    return n;
+  }
+
+  function show(p, k, anim) {
+    p.k = k;
+    var nodes = p.el.querySelectorAll(".sp-u,.sp-e,.sp-w");
+    for (var i = 0; i < nodes.length; i++) {
+      var x = nodes[i], s = +x.dataset.s;
+      x.classList.toggle("sp-on", s <= k);
+      x.classList.toggle("sp-off", s > k);
+      x.classList.remove("sp-new");
+      if (anim && s === k && !x.classList.contains("sp-w")) { void x.offsetWidth; x.classList.add("sp-new"); }
+    }
+    var b = p.bar;
+    b.querySelector(".sp-prev").disabled = k <= 0;
+    b.querySelector(".sp-next").disabled = k >= p.n - 1;
+    b.querySelector(".sp-all").disabled = k >= p.n - 1;
+    b.querySelector(".sp-cnt").textContent = "第 " + (k + 1) + " 步 / 共 " + p.n + " 步";
+    var dots = b.querySelectorAll(".sp-dots i");
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d <= k);
+    if (k >= p.n - 1) stop(p);
+  }
+
+  function stop(p) {
+    if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+    var a = p.bar.querySelector(".sp-auto");
+    a.textContent = p.k >= p.n - 1 ? "⟲ 重播" : "▶ 自動播放";
+  }
+  function stepLen(p, k) { // 字越多停越久
+    var t = 0, u = p.el.querySelectorAll('.sp-u[data-s="' + k + '"]');
+    for (var i = 0; i < u.length; i++) t += u[i].textContent.length;
+    return Math.min(4200, 1300 + t * 90);
+  }
+  function play(p) {
+    var a = p.bar.querySelector(".sp-auto");
+    if (p.k >= p.n - 1) show(p, 0, true);
+    a.textContent = "⏸ 暫停";
+    (function tick() {
+      p.timer = setTimeout(function () {
+        if (p.k < p.n - 1) { show(p, p.k + 1, true); if (p.k < p.n - 1) tick(); }
+      }, stepLen(p, p.k));
+    })();
+  }
+
+  function enhance(el, opts) {
+    if (!el || el.dataset.sp === "off" || el.classList.contains("sp-skip")) return null;
+    injectCss();
+    opts = opts || {};
+    el._spBusy = true;
+    if (el._sp) { // 做過一次：內容若還是切好的樣子，先還原成原本的 HTML 再切
+      if (el._sp.timer) clearTimeout(el._sp.timer);
+      if (el.querySelector(".sp-u,.sp-e")) el.innerHTML = el._spHtml;
+    }
+    el._spHtml = el.innerHTML;
+    var n = tag(el);
+    var p = { el: el, n: n, k: 0, timer: null };
+    el._sp = p;
+    if (n <= 1) { // 只有一步：不放按鈕，淡入就好
+      var bar0 = document.createElement("div"); bar0.className = "sp-bar"; bar0.style.display = "none";
+      bar0.innerHTML = '<button class="sp-prev"></button><button class="sp-next"></button><button class="sp-auto"></button><button class="sp-all"></button><span class="sp-dots"></span><span class="sp-cnt"></span>';
+      el.appendChild(bar0); p.bar = bar0; show(p, 0, true);
+      el._spBusy = false; return p;
+    }
+    var bar = document.createElement("div");
+    bar.className = "sp-bar";
+    var dots = ""; for (var i = 0; i < n; i++) dots += "<i></i>";
+    bar.innerHTML =
+      '<button type="button" class="sp-prev">◀ 上一步</button>' +
+      '<button type="button" class="sp-next">下一步 ▶</button>' +
+      '<button type="button" class="sp-auto">▶ 自動播放</button>' +
+      '<button type="button" class="sp-all">全部顯示</button>' +
+      '<span class="sp-dots">' + dots + '</span><span class="sp-cnt"></span>';
+    el.appendChild(bar);
+    p.bar = bar;
+    function on(cls, fn) { bar.querySelector(cls).addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); fn(); }); }
+    on(".sp-prev", function () { stop(p); if (p.k > 0) show(p, p.k - 1, false); });
+    on(".sp-next", function () { stop(p); if (p.k < p.n - 1) show(p, p.k + 1, true); });
+    on(".sp-all", function () { stop(p); show(p, p.n - 1, false); });
+    on(".sp-auto", function () { if (p.timer) stop(p); else play(p); });
+    show(p, 0, true);
+    if (opts.autoplay) play(p);
+    el._spVis = el.offsetParent !== null; // 記下做好時看不看得到；重新整理後已顯示的解析，第一次按下一步才不會被拉回第 1 步
+    el._spBusy = false;
+    return p;
+  }
+
+  function mount(el, html, opts) {
+    if (!el) return null;
+    el.innerHTML = html;
+    return enhance(el, opts);
+  }
+
+  /* 自動模式：選擇器命中的元素，內容一放進來（或換掉）就做成播放器；已做過且內容沒變就跳過 */
+  function watch(sel, opts) {
+    injectCss();
+    function scan(rootEl) {
+      var list = (rootEl.matches && rootEl.matches(sel)) ? [rootEl] : [];
+      if (rootEl.querySelectorAll) list = list.concat(Array.prototype.slice.call(rootEl.querySelectorAll(sel)));
+      list.forEach(function (el) {
+        if (el._spBusy || !el.textContent.trim()) return;
+        if (el._sp && el.querySelector(":scope > .sp-bar")) return; // 做過且內容沒被換掉
+        enhance(el, opts);
+      });
+    }
+    var pending = false;
+    var mo = new MutationObserver(function () {
+      if (pending) return; pending = true;
+      (root.requestAnimationFrame || setTimeout)(function () { pending = false; scan(document.body); });
+    });
+    function start() { scan(document.body); mo.observe(document.body, { childList: true, subtree: true }); }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    // 元素從隱藏變成看得到（hidden 拿掉、加 .on/.show）時，從第 1 步重新開始
+    document.addEventListener("click", function () {
+      setTimeout(function () {
+        var els = document.querySelectorAll(sel);
+        for (var i = 0; i < els.length; i++) {
+          var e = els[i], vis = e.offsetParent !== null;
+          if (e._sp && vis && !e._spVis && e._sp.n > 1) show(e._sp, 0, true);
+          e._spVis = vis;
+        }
+      }, 30);
+    }, true);
+  }
+
+  root.StepPlay = { mount: mount, enhance: enhance, watch: watch };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>StepPlay.watch(".ex");</script>
+<!--/STEPPLAY-->
+</body>
+</html>
