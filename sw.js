@@ -1,5 +1,5 @@
 // 網路優先：有網路就向伺服器確認最新版（cache: no-cache），沒網路才用快取（離線可練）。程式同英文站。
-const CACHE = "soc8-20261129193402";
+const CACHE = "soc8-20261129202454";
 const FILES = ["./", "index.html", "hist1.html", "hist2.html", "civ3.html", "civ4.html", "socexam.html", "socexam2.html", "socexam3.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"}))))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
